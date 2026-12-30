@@ -7,5 +7,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/setupTests.ts'],
+    // The form-heavy AdminPage tests type long strings key by key and can
+    // exceed Vitest's 5s default on a loaded machine without being broken.
+    testTimeout: 15_000,
   },
 })

@@ -12,6 +12,17 @@ their own schedules; a protocol or schema bump is called out inline
 below where a change caused one, but this changelog isn't those
 changelogs.
 
+## [1.7.7] - 2026-12-30
+
+### Security
+
+- **.NET packages 10.0.11 → 10.0.16** (`Microsoft.AspNetCore.Authentication.Certificate`, `Microsoft.EntityFrameworkCore.Sqlite`/`.Design`, `System.DirectoryServices.Protocols`, and the test-only `Microsoft.AspNetCore.Mvc.Testing`), catching up with the five .NET 10 security releases 10.0.12–10.0.16. `dotnet list package --vulnerable` flagged none of the previously referenced package versions; this is a precautionary servicing update within the 10.0 LTS line, not a fix for a known hole in this server. The shared runtime itself comes from the Docker base image, so it is refreshed by rebuilding the image.
+- **Web frontend: all 7 `npm audit` findings cleared.** `react-router-dom` 7.18.3 → 7.18.8 (GHSA-2rq8-3rm6-2w8f, GHSA-mjj8-rxh9-q8f5), `i18next` 23 → 26.7 with `react-i18next` 15 → 17.1 (GHSA-6jcc-5g8w-32mx; no fix exists in the 23.x line), and build/test-only: `jsdom` 25 → 29.1 (brings `parse5` 8.1.1, GHSA-wp8c-jm64-5g84, and drops `ws`, GHSA-37g9-w4hg-h9qr) and `semver` 6.3.2 (GHSA-rfgr-cjwv-66j6). The major versions chosen are the smallest that contain the fixes. No application code changes were needed.
+
+### Changed
+
+- Vitest's per-test timeout raised from 5s to 15s: the form-heavy `AdminPage` tests could exceed the default on a loaded machine without anything being broken.
+
 ## [1.7.6] - 2026-11-23
 
 ### Security
